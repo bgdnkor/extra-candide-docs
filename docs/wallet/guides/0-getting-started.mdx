@@ -84,6 +84,18 @@ PRIVATE_KEY=YOUR_PRIVATE_KEY_HERE
 PUBLIC_ADDRESS=YOUR_PUBLIC_ADDRESS_HERE
 ```
 
+If you replace `JSON_RPC_NODE_PROVIDER`, choose an Ethereum **Sepolia** HTTP endpoint. You can compare providers in [Chain.Love’s Ethereum API directory](https://eth.chain.love/toolbox/apis) and get the URL from the provider. Keep the bundler and paymaster URLs separate.
+
+Before running the script, set `JSON_RPC_NODE_PROVIDER` in your shell and check the network without a private key:
+
+```bash
+curl -sS -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' \
+  "$JSON_RPC_NODE_PROVIDER"
+```
+
+Look for `"result":"0xaa36a7"` (Sepolia, decimal `11155111`). If you see `0x1`, the node is on Ethereum mainnet. Replace the node URL before continuing.
+
 #### Create Main Script
 
 Create an `index.ts` file:
